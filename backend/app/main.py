@@ -10,6 +10,7 @@ from app.core import config
 from app.core.engine import engine
 from app.core.errors import AppError
 from app.modules.health.router import router as health_router
+from app.modules.narrations.router import router as narrations_router
 from app.modules.tts.router import router as tts_router
 from app.modules.voices.router import router as voices_router
 from app.modules.voices.service import voices
@@ -18,7 +19,7 @@ for directory in (config.VOICES_DIR, config.OUTPUT_DIR, config.NARRATIONS_DIR):
     directory.mkdir(parents=True, exist_ok=True)
 
 # One line per feature module.
-ROUTERS = [health_router, voices_router, tts_router]
+ROUTERS = [health_router, voices_router, tts_router, narrations_router]
 
 
 @asynccontextmanager
