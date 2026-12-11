@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Xưởng video</title>
+  <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body>
+  <div class="shell">
+    <aside class="rail">
+      <a class="brand" href="#/tts">
+        <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
+        <span class="brand-name">Xưởng video</span>
+      </a>
+      <nav class="nav" aria-label="Chức năng">
+        <a href="#/tts" data-route="tts">Tạo giọng đọc</a>
+        <a href="#/voices" data-route="voices">Giọng của tôi</a>
+      </nav>
+      <div class="rail-foot">
+        <p class="status" id="status" data-state="wait"><span class="dot" aria-hidden="true"></span><span id="status-text">Đang kiểm tra…</span></p>
+        <p class="note">Chạy hoàn toàn trên máy bạn. Audio được gắn watermark giọng AI.</p>
+      </div>
+    </aside>
+    <main id="view" tabindex="-1"></main>
+  </div>
+  <script type="module" src="/js/app.js"></script>
+</body>
+</html>
