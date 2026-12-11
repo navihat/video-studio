@@ -1,29 +1,17 @@
 import { Alert, Flex, Skeleton, Typography } from "antd";
-import { useEffect, useMemo, useState } from "react";
+import { useMemo, useState } from "react";
 
+import { useJobPolling } from "../../shared/hooks/useJobPolling.js";
 import { useVoices } from "../voices/useVoices.js";
 import { getNarration } from "./api.js";
 import NarrationForm from "./components/NarrationForm.jsx";
 import NarrationResult from "./components/NarrationResult.jsx";
 
-const POLL_MS = 1000;
-
 export default function NarrationPage() {
   const { data: voices, error, loading } = useVoices();
   const [job, setJob] = useState(null);
 
-  // Poll while the job is queued or running.
-  useEffect(() => {
-    if (!job || job.status === "done" || job.status === "failed") return;
-    const timer = setTimeout(async () => {
-      try {
-        setJob(await getNarration(job.id));
-      } catch (err) {
-        setJob({ ...job, status: "failed", error: err.message });
-      }
-    }, POLL_MS);
-    return () => clearTimeout(timer);
-  }, [job]);
+  useJobPolling(job, setJob, getNarration);
 
   const voiceNames = useMemo(
     () => Object.fromEntries([...(voices?.custom ?? []), ...(voices?.preset ?? [])].map((v) => [v.id, v.name])),
