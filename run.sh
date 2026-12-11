@@ -5,8 +5,11 @@ set -euo pipefail
 ROOT="$(cd "$(dirname "$0")" && pwd)"
 PORT="${PORT:-8000}"
 
-if [ ! -x "$ROOT/backend/.venv/bin/uvicorn" ]; then
-  (cd "$ROOT/backend" && uv venv --python 3.12 .venv && uv pip install --python .venv/bin/python -r requirements.txt)
+# Install Python dependencies on first run and whenever requirements.txt changes.
+STAMP="$ROOT/backend/.venv/.requirements-installed"
+if [ ! -x "$ROOT/backend/.venv/bin/uvicorn" ] || [ "$ROOT/backend/requirements.txt" -nt "$STAMP" ]; then
+  (cd "$ROOT/backend" && { [ -d .venv ] || uv venv --python 3.12 .venv; } && uv pip install --python .venv/bin/python -r requirements.txt)
+  touch "$STAMP"
 fi
 
 cd "$ROOT/frontend"
