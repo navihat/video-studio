@@ -11,15 +11,20 @@ from app.core.engine import engine
 from app.core.errors import AppError
 from app.modules.health.router import router as health_router
 from app.modules.narrations.router import router as narrations_router
+from app.modules.transcriptions.router import router as transcriptions_router
 from app.modules.tts.router import router as tts_router
 from app.modules.voices.router import router as voices_router
 from app.modules.voices.service import voices
 
-for directory in (config.VOICES_DIR, config.OUTPUT_DIR, config.NARRATIONS_DIR):
+for directory in (config.VOICES_DIR, config.OUTPUT_DIR, config.NARRATIONS_DIR, config.UPLOADS_DIR):
     directory.mkdir(parents=True, exist_ok=True)
 
+# Uploads left behind by a crash.
+for leftover in config.UPLOADS_DIR.iterdir():
+    leftover.unlink(missing_ok=True)
+
 # One line per feature module.
-ROUTERS = [health_router, voices_router, tts_router, narrations_router]
+ROUTERS = [health_router, voices_router, tts_router, narrations_router, transcriptions_router]
 
 
 @asynccontextmanager

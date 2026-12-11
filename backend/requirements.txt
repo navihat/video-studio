@@ -6,3 +6,7 @@ soundfile==0.14.0
 imageio-ffmpeg==0.8.2
 numpy==2.5.5
 pillow==13.0.0
+faster-whisper==1.2.1
+av==16.1.0
+nvidia-cublas-cu12==12.9.3.13; sys_platform == "linux"
+nvidia-cudnn-cu12==9.29.0.40; sys_platform == "linux"

@@ -20,3 +20,7 @@ MAX_NARRATION_CHARS = 15000
 ASSETS_DIR = BACKEND_DIR / "assets"
 # Per-narration metadata (segment texts and timings), so a reel can be made later from the audio id.
 NARRATIONS_DIR = DATA_DIR / "narrations"
+
+# Uploaded audio/video waiting for transcription; deleted when the job ends.
+UPLOADS_DIR = DATA_DIR / "uploads"
+MAX_TRANSCRIBE_BYTES = 500 * 1024 * 1024
