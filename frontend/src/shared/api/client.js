@@ -1,6 +1,6 @@
-// One function per backend endpoint. Pages never call fetch() directly.
+// Every module's api.js builds on request(). Pages never call fetch() directly.
 
-async function request(path, options) {
+export async function request(path, options) {
   let res;
   try {
     res = await fetch(path, options);
@@ -21,15 +21,9 @@ async function request(path, options) {
   return res.status === 204 ? null : res.json();
 }
 
-export const api = {
-  health: () => request("/api/health"),
-  listVoices: () => request("/api/voices"),
-  synthesize: ({ text, voice }) =>
-    request("/api/tts", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ text, voice }),
-    }),
-  cloneVoice: (formData) => request("/api/voices/clone", { method: "POST", body: formData }),
-  deleteVoice: (id) => request(`/api/voices/${encodeURIComponent(id)}`, { method: "DELETE" }),
-};
+export const postJson = (path, body) =>
+  request(path, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify(body),
+  });

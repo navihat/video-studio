@@ -1,0 +1,22 @@
+/* Antd owns component styling; this only resets the page frame. */
+html,
+body,
+#root {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+}
+
+label {
+  display: block;
+  margin-bottom: 4px;
+}
+
+/* Below the sidebar breakpoint the menu button floats over the top-left corner. */
+@media (max-width: 767px) {
+  .page {
+    padding-top: 40px;
+  }
+}

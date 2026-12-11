@@ -4,3 +4,6 @@ __pycache__/
 backend/data/
 backend/output/
 .claude/
+node_modules/
+frontend/dist/
+.playwright-mcp/
