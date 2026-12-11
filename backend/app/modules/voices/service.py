@@ -1,0 +1,100 @@
+"""Preset voices plus voices cloned from the user's own recordings."""
+
+import io
+import json
+import logging
+import uuid
+from datetime import datetime, timezone
+
+import soundfile as sf
+
+from app.core import config
+from app.core.engine import engine
+from app.core.errors import InvalidInput, NotFound
+
+log = logging.getLogger(__name__)
+
+# Cloned voices are registered in the engine under "user:<id>" so they can never
+# collide with a preset name.
+CUSTOM_PREFIX = "user:"
+
+
+def _parse_preset(label: str, voice_id: str) -> dict:
+    """Turn '⭐ Hải Đăng — Nam · Bắc · Phong cách tự nhiên (Hải Đăng)' into structured data."""
+    details = ""
+    if " — " in label:
+        details = label.split(" — ", 1)[1]
+        suffix = f" ({voice_id})"
+        if details.endswith(suffix):
+            details = details[: -len(suffix)]
+    return {"id": voice_id, "name": voice_id, "details": details}
+
+
+class VoicesService:
+    def __init__(self) -> None:
+        self._presets: list[dict] = []
+        self._custom: dict[str, dict] = {}
+
+    def load(self) -> None:
+        """Call after engine.load(): caches presets and re-enrolls saved cloned voices."""
+        self._presets = [_parse_preset(label, vid) for label, vid in engine.preset_voices()]
+        for meta_path in sorted(config.VOICES_DIR.glob("*.json")):
+            try:
+                meta = json.loads(meta_path.read_text(encoding="utf-8"))
+                engine.add_voice(meta["id"], meta_path.with_suffix(".wav"))
+                self._custom[meta["id"]] = meta
+            except Exception:
+                log.exception("Skipping cloned voice %s", meta_path.name)
+
+    def list_voices(self) -> dict:
+        custom = sorted(self._custom.values(), key=lambda v: v["created_at"], reverse=True)
+        return {"preset": self._presets, "custom": custom}
+
+    def exists(self, voice_id: str) -> bool:
+        return voice_id in self._custom or any(p["id"] == voice_id for p in self._presets)
+
+    def name_of(self, voice_id: str) -> str:
+        if voice_id in self._custom:
+            return self._custom[voice_id]["name"]
+        return voice_id  # preset ids are their display names
+
+    def clone(self, name: str, data: bytes) -> dict:
+        try:
+            wav, sample_rate = sf.read(io.BytesIO(data), dtype="float32")
+        except Exception as exc:
+            raise InvalidInput("Không đọc được file âm thanh. Hãy dùng file WAV, FLAC, OGG hoặc MP3.") from exc
+        if wav.ndim > 1:
+            wav = wav.mean(axis=1)
+        if len(wav) / sample_rate < config.MIN_REF_SECONDS:
+            raise InvalidInput(f"File quá ngắn. Hãy thu ít nhất {config.MIN_REF_SECONDS:.0f} giây, tốt nhất 3–8 giây.")
+
+        voice_id = CUSTOM_PREFIX + uuid.uuid4().hex[:12]
+        wav_path = config.VOICES_DIR / f"{voice_id.removeprefix(CUSTOM_PREFIX)}.wav"
+        sf.write(wav_path, wav, sample_rate)
+        try:
+            engine.add_voice(voice_id, wav_path)
+        except Exception as exc:
+            wav_path.unlink(missing_ok=True)
+            log.exception("Voice enrollment failed")
+            raise InvalidInput("Không nhân bản được giọng từ file này. Hãy thử thu lại cho rõ hơn.") from exc
+
+        meta = {
+            "id": voice_id,
+            "name": name,
+            "created_at": datetime.now(timezone.utc).isoformat(timespec="seconds"),
+        }
+        wav_path.with_suffix(".json").write_text(json.dumps(meta, ensure_ascii=False), encoding="utf-8")
+        self._custom[voice_id] = meta
+        return meta
+
+    def delete(self, voice_id: str) -> None:
+        if voice_id not in self._custom:
+            raise NotFound("Chỉ xóa được giọng do bạn nhân bản.")
+        engine.remove_voice(voice_id)
+        del self._custom[voice_id]
+        stem = voice_id.removeprefix(CUSTOM_PREFIX)
+        for suffix in (".wav", ".json"):
+            (config.VOICES_DIR / f"{stem}{suffix}").unlink(missing_ok=True)
+
+
+voices = VoicesService()

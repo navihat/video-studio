@@ -2,24 +2,7 @@ from typing import Annotated
 
 from pydantic import BaseModel, StringConstraints
 
-from app import config
-
-
-class PresetVoice(BaseModel):
-    id: str
-    name: str
-    details: str
-
-
-class CustomVoice(BaseModel):
-    id: str
-    name: str
-    created_at: str
-
-
-class VoiceList(BaseModel):
-    preset: list[PresetVoice]
-    custom: list[CustomVoice]
+from app.core import config
 
 
 class TtsRequest(BaseModel):
@@ -32,8 +15,3 @@ class TtsResponse(BaseModel):
     url: str
     duration_s: float
     elapsed_s: float
-
-
-class Health(BaseModel):
-    status: str
-    model_loaded: bool

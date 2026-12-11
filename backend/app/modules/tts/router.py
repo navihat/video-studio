@@ -1,11 +1,11 @@
 from fastapi import APIRouter
 
-from app.schemas import TtsRequest, TtsResponse
-from app.services.tts_engine import engine
+from app.modules.tts import service
+from app.modules.tts.schemas import TtsRequest, TtsResponse
 
 router = APIRouter(prefix="/api/tts", tags=["tts"])
 
 
 @router.post("", response_model=TtsResponse)
 def synthesize(body: TtsRequest) -> TtsResponse:
-    return TtsResponse(**engine.synthesize(body.text, body.voice))
+    return TtsResponse(**service.synthesize(body.text, body.voice))

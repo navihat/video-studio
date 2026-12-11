@@ -1,7 +1,7 @@
 from fastapi import APIRouter
 
-from app.schemas import Health
-from app.services.tts_engine import engine
+from app.core.engine import engine
+from app.modules.health.schemas import Health
 
 router = APIRouter(prefix="/api", tags=["health"])
 
