@@ -1,0 +1,726 @@
+{
+ "title": "Cô bé quàng khăn đỏ",
+ "voice": "Thiện Minh",
+ "cast": [
+  {
+   "id": "khan",
+   "name": "Quàng Khăn Đỏ",
+   "shirt": "#ef4444",
+   "pants": "#374151",
+   "build": "slim",
+   "height": 0.85,
+   "hair": "pigtails",
+   "hair_color": "#92400e",
+   "hat": "hood",
+   "hat_color": "#dc2626"
+  },
+  {
+   "id": "me",
+   "name": "Mẹ",
+   "shirt": "#f9a8d4",
+   "build": "round",
+   "hair": "bun",
+   "hair_color": "#1f2937"
+  },
+  {
+   "id": "soi",
+   "name": "Sói",
+   "shirt": "#6b7280",
+   "pants": "#4b5563",
+   "build": "broad",
+   "height": 1.1,
+   "hair": "spiky",
+   "hair_color": "#9ca3af"
+  },
+  {
+   "id": "soi-gia",
+   "name": "Sói giả làm bà",
+   "shirt": "#6b7280",
+   "build": "broad",
+   "height": 1.1,
+   "hair": "spiky",
+   "hair_color": "#9ca3af",
+   "hat": "beanie",
+   "hat_color": "#f9a8d4",
+   "glasses": true
+  },
+  {
+   "id": "ba",
+   "name": "Bà",
+   "shirt": "#a78bfa",
+   "build": "round",
+   "height": 0.95,
+   "hair": "long",
+   "hair_color": "#e5e7eb",
+   "glasses": true
+  },
+  {
+   "id": "tho",
+   "name": "Thợ săn",
+   "shirt": "#15803d",
+   "pants": "#78350f",
+   "build": "broad",
+   "height": 1.1,
+   "hair": "none",
+   "hat": "cap",
+   "hat_color": "#166534"
+  }
+ ],
+ "scenes": [
+  {
+   "text": "Ngày xưa, có một cô bé luôn quàng chiếc khăn đỏ, nên ai cũng gọi cô là Quàng Khăn Đỏ.",
+   "actors": [
+    {
+     "who": "khan",
+     "x": 300,
+     "size": 380,
+     "keys": [
+      {
+       "at": 0,
+       "pose": "stand"
+      },
+      {
+       "at": 0.3,
+       "pose": "stand",
+       "x": 560,
+       "dur": 2.0
+      },
+      {
+       "at": 2.6,
+       "pose": "wave"
+      }
+     ]
+    }
+   ],
+   "overlay": [
+    {
+     "type": "house",
+     "x": 820,
+     "y": 1300,
+     "w": 380,
+     "back": true,
+     "at": 0
+    },
+    {
+     "type": "tree",
+     "x": 150,
+     "y": 1300,
+     "h": 500,
+     "back": true,
+     "at": 0
+    }
+   ]
+  },
+  {
+   "text": "Một buổi sáng, mẹ gói bánh vào giỏ rồi dặn: con mang sang cho bà nhé, nhớ đi đường lớn, đừng nói chuyện với người lạ.",
+   "actors": [
+    {
+     "who": "me",
+     "x": 290,
+     "size": 420,
+     "keys": [
+      {
+       "at": 0,
+       "pose": "talk",
+       "face": "smile"
+      }
+     ],
+     "say": [
+      {
+       "t": "Mang bánh cho bà nhé!",
+       "at": 0.8
+      },
+      {
+       "t": "Đừng nói chuyện với người lạ!",
+       "at": 5.0
+      }
+     ]
+    },
+    {
+     "who": "khan",
+     "x": 790,
+     "size": 380,
+     "keys": [
+      {
+       "at": 0,
+       "pose": "nod",
+       "face": "smile"
+      }
+     ],
+     "flip": true
+    }
+   ],
+   "overlay": [
+    {
+     "type": "house",
+     "x": 830,
+     "y": 1300,
+     "w": 300,
+     "back": true,
+     "at": 0
+    }
+   ]
+  },
+  {
+   "text": "Cô bé gật đầu, vui vẻ bước vào rừng.",
+   "actors": [
+    {
+     "who": "khan",
+     "x": 120,
+     "size": 400,
+     "keys": [
+      {
+       "at": 0.1,
+       "pose": "stand",
+       "x": 880,
+       "dur": 2.3
+      }
+     ]
+    }
+   ],
+   "overlay": [
+    {
+     "type": "tree",
+     "x": 130,
+     "y": 1300,
+     "h": 520,
+     "back": true,
+     "at": 0
+    },
+    {
+     "type": "tree",
+     "x": 960,
+     "y": 1300,
+     "h": 480,
+     "back": true,
+     "at": 0
+    },
+    {
+     "type": "tree",
+     "x": 540,
+     "y": 1300,
+     "h": 430,
+     "back": true,
+     "at": 0
+    }
+   ]
+  },
+  {
+   "text": "Giữa rừng, một con sói xuất hiện. Nó cười rất hiền và hỏi: cháu đi đâu sớm thế?",
+   "actors": [
+    {
+     "who": "soi",
+     "x": -200,
+     "size": 430,
+     "keys": [
+      {
+       "at": 0,
+       "pose": "stand",
+       "x": 280,
+       "dur": 1.4
+      },
+      {
+       "at": 1.8,
+       "pose": "talk"
+      }
+     ],
+     "say": [
+      {
+       "t": "Cháu đi đâu sớm thế?",
+       "at": 2.5
+      }
+     ]
+    },
+    {
+     "who": "khan",
+     "x": 800,
+     "size": 380,
+     "keys": [
+      {
+       "at": 0,
+       "pose": "stand",
+       "face": "o"
+      }
+     ],
+     "flip": true
+    }
+   ],
+   "overlay": [
+    {
+     "type": "tree",
+     "x": 130,
+     "y": 1300,
+     "h": 520,
+     "back": true,
+     "at": 0
+    },
+    {
+     "type": "tree",
+     "x": 960,
+     "y": 1300,
+     "h": 480,
+     "back": true,
+     "at": 0
+    }
+   ]
+  },
+  {
+   "text": "Cô bé thật thà kể hết: cháu mang bánh đến nhà bà, ở tận cuối rừng.",
+   "actors": [
+    {
+     "who": "soi",
+     "x": 280,
+     "size": 430,
+     "keys": [
+      {
+       "at": 0,
+       "pose": "nod",
+       "face": "smile"
+      }
+     ]
+    },
+    {
+     "who": "khan",
+     "x": 800,
+     "size": 380,
+     "keys": [
+      {
+       "at": 0,
+       "pose": "talk",
+       "face": "smile"
+      }
+     ],
+     "flip": true,
+     "say": [
+      {
+       "t": "Nhà bà cháu ở cuối rừng!",
+       "at": 0.8
+      }
+     ]
+    }
+   ],
+   "overlay": [
+    {
+     "type": "tree",
+     "x": 130,
+     "y": 1300,
+     "h": 520,
+     "back": true,
+     "at": 0
+    },
+    {
+     "type": "tree",
+     "x": 960,
+     "y": 1300,
+     "h": 480,
+     "back": true,
+     "at": 0
+    }
+   ]
+  },
+  {
+   "text": "Con sói nghĩ ngay ra một kế. Nó bảo cô bé đi hái hoa tặng bà, rồi tự mình chạy tắt đến nhà bà trước.",
+   "actors": [
+    {
+     "who": "soi",
+     "x": 280,
+     "size": 430,
+     "keys": [
+      {
+       "at": 0,
+       "pose": "point",
+       "face": "flat"
+      },
+      {
+       "at": 3.6,
+       "pose": "stand",
+       "face": "smile",
+       "x": -300,
+       "dur": 1.6
+      }
+     ],
+     "say": [
+      {
+       "t": "Hái hoa tặng bà đi!",
+       "at": 0.8
+      }
+     ]
+    },
+    {
+     "who": "khan",
+     "x": 800,
+     "size": 380,
+     "keys": [
+      {
+       "at": 0,
+       "pose": "stand",
+       "face": "smile"
+      }
+     ],
+     "flip": true
+    }
+   ],
+   "overlay": [
+    {
+     "type": "tree",
+     "x": 130,
+     "y": 1300,
+     "h": 520,
+     "back": true,
+     "at": 0
+    },
+    {
+     "type": "tree",
+     "x": 960,
+     "y": 1300,
+     "h": 480,
+     "back": true,
+     "at": 0
+    }
+   ]
+  },
+  {
+   "text": "Đến nơi, sói làm bà sợ chạy trốn vào tủ, còn nó thì chui lên giường, giả làm bà.",
+   "actors": [
+    {
+     "who": "ba",
+     "x": 800,
+     "size": 400,
+     "keys": [
+      {
+       "at": 0,
+       "pose": "stand",
+       "face": "o"
+      },
+      {
+       "at": 1.0,
+       "pose": "arms_up",
+       "face": "o"
+      },
+      {
+       "at": 2.6,
+       "pose": "arms_up",
+       "face": "o",
+       "x": 1300,
+       "dur": 1.6
+      }
+     ],
+     "flip": true
+    },
+    {
+     "who": "soi",
+     "x": -200,
+     "size": 430,
+     "keys": [
+      {
+       "at": 0,
+       "pose": "point",
+       "face": "flat",
+       "x": 300,
+       "dur": 1.2
+      }
+     ]
+    }
+   ],
+   "overlay": [
+    {
+     "type": "house",
+     "x": 540,
+     "y": 1300,
+     "w": 500,
+     "back": true,
+     "at": 0
+    }
+   ]
+  },
+  {
+   "text": "Cô bé đến nơi và hỏi: bà ơi, sao tai bà to thế? Sói đáp: để nghe cháu rõ hơn.",
+   "actors": [
+    {
+     "who": "soi-gia",
+     "x": 320,
+     "size": 400,
+     "keys": [
+      {
+       "at": 0,
+       "pose": "stand",
+       "face": "smile"
+      }
+     ],
+     "seated": true,
+     "say": [
+      {
+       "t": "Để nghe cháu rõ hơn.",
+       "at": 3.5
+      }
+     ]
+    },
+    {
+     "who": "khan",
+     "x": 1250,
+     "size": 380,
+     "keys": [
+      {
+       "at": 0,
+       "pose": "talk",
+       "x": 800,
+       "dur": 1.2
+      }
+     ],
+     "flip": true,
+     "say": [
+      {
+       "t": "Bà ơi, sao tai bà to thế?",
+       "at": 1.4
+      }
+     ]
+    }
+   ],
+   "overlay": [
+    {
+     "type": "bed",
+     "x": 320,
+     "y": 1300,
+     "w": 560,
+     "at": 0
+    }
+   ]
+  },
+  {
+   "text": "Cô bé hỏi tiếp: sao miệng bà to thế? Sói gầm lên: để ăn thịt cháu! Cô bé hét thật to.",
+   "actors": [
+    {
+     "who": "soi-gia",
+     "x": 320,
+     "size": 400,
+     "keys": [
+      {
+       "at": 0,
+       "pose": "stand",
+       "face": "smile"
+      },
+      {
+       "at": 3.2,
+       "pose": "arms_up",
+       "face": "o"
+      }
+     ],
+     "seated": true,
+     "say": [
+      {
+       "t": "Để ăn thịt cháu!",
+       "at": 3.2
+      }
+     ]
+    },
+    {
+     "who": "khan",
+     "x": 800,
+     "size": 380,
+     "keys": [
+      {
+       "at": 0,
+       "pose": "talk",
+       "face": "smile"
+      },
+      {
+       "at": 4.5,
+       "pose": "arms_up",
+       "face": "o"
+      }
+     ],
+     "flip": true,
+     "say": [
+      {
+       "t": "Sao miệng bà to thế?",
+       "at": 0.3
+      },
+      {
+       "t": "Cứu với!",
+       "at": 5.0
+      }
+     ]
+    }
+   ],
+   "overlay": [
+    {
+     "type": "bed",
+     "x": 320,
+     "y": 1300,
+     "w": 560,
+     "at": 0
+    }
+   ]
+  },
+  {
+   "text": "May mắn, bác thợ săn đi ngang nghe tiếng hét liền chạy vào. Con sói hoảng sợ, bỏ chạy mất.",
+   "actors": [
+    {
+     "who": "tho",
+     "x": -200,
+     "size": 430,
+     "keys": [
+      {
+       "at": 0,
+       "pose": "point",
+       "face": "flat",
+       "x": 260,
+       "dur": 1.0
+      }
+     ],
+     "say": [
+      {
+       "t": "Dừng lại!",
+       "at": 1.2
+      }
+     ]
+    },
+    {
+     "who": "soi",
+     "x": 820,
+     "size": 430,
+     "keys": [
+      {
+       "at": 0,
+       "pose": "stand",
+       "face": "o"
+      },
+      {
+       "at": 2.5,
+       "pose": "arms_up",
+       "face": "o"
+      },
+      {
+       "at": 3.3,
+       "pose": "stand",
+       "face": "o",
+       "x": 1400,
+       "dur": 1.6
+      }
+     ],
+     "flip": true,
+     "say": [
+      {
+       "t": "Ối! Chạy thôi!",
+       "at": 3.0
+      }
+     ]
+    }
+   ],
+   "overlay": [
+    {
+     "type": "tree",
+     "x": 130,
+     "y": 1300,
+     "h": 520,
+     "back": true,
+     "at": 0
+    },
+    {
+     "type": "tree",
+     "x": 960,
+     "y": 1300,
+     "h": 480,
+     "back": true,
+     "at": 0
+    }
+   ]
+  },
+  {
+   "text": "Bà chui ra khỏi tủ, ôm chầm lấy cháu. Cả nhà cùng ăn chiếc bánh của mẹ.",
+   "actors": [
+    {
+     "who": "ba",
+     "x": 280,
+     "size": 400,
+     "keys": [
+      {
+       "at": 0,
+       "pose": "arms_up",
+       "face": "smile"
+      }
+     ]
+    },
+    {
+     "who": "khan",
+     "x": 1250,
+     "size": 380,
+     "keys": [
+      {
+       "at": 0,
+       "pose": "wave",
+       "x": 560,
+       "dur": 1.8
+      }
+     ]
+    },
+    {
+     "who": "tho",
+     "x": 830,
+     "size": 430,
+     "keys": [
+      {
+       "at": 0,
+       "pose": "nod",
+       "face": "smile"
+      }
+     ],
+     "flip": true
+    }
+   ],
+   "overlay": [
+    {
+     "type": "house",
+     "x": 540,
+     "y": 1300,
+     "w": 520,
+     "back": true,
+     "at": 0
+    }
+   ]
+  },
+  {
+   "label": "BÀI HỌC",
+   "bg": "end",
+   "text": "Từ đó, Quàng Khăn Đỏ luôn nhớ lời mẹ: đừng kể cho người lạ biết mình đi đâu. Lời dặn của mẹ luôn có lý do.",
+   "actors": [
+    {
+     "who": "khan",
+     "x": 540,
+     "size": 440,
+     "keys": [
+      {
+       "at": 0,
+       "pose": "stand",
+       "face": "smile"
+      },
+      {
+       "at": 3.0,
+       "pose": "nod",
+       "face": "smile"
+      }
+     ]
+    }
+   ],
+   "overlay": [
+    {
+     "type": "card",
+     "y": 520,
+     "at": 0.5,
+     "lines": [
+      {
+       "t": "Đừng kể cho người lạ",
+       "size": 58,
+       "color": "white"
+      },
+      {
+       "t": "biết mình đi đâu",
+       "size": 58,
+       "color": "#facc15"
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

@@ -11,7 +11,7 @@ from collections import OrderedDict
 from collections.abc import Callable
 from concurrent.futures import ThreadPoolExecutor
 
-from app.core.errors import NotFound
+from app.core.errors import InvalidInput, NotFound
 
 
 class JobStore:
@@ -37,6 +37,24 @@ class JobStore:
         with self._lock:
             if job_id in self._jobs:
                 self._jobs[job_id].update(fields)
+
+    def begin(self, job_id: str) -> bool:
+        """Marks a queued job as running; False if it was cancelled while waiting."""
+        with self._lock:
+            job = self._jobs.get(job_id)
+            if job is None or job["status"] != "queued":
+                return False
+            job["status"] = "running"
+            return True
+
+    def cancel(self, job_id: str) -> None:
+        with self._lock:
+            job = self._jobs.get(job_id)
+            if job is None:
+                raise NotFound("Không tìm thấy tác vụ này.")
+            if job["status"] != "queued":
+                raise InvalidInput("Chỉ hủy được tác vụ đang chờ.")
+            job["status"] = "cancelled"
 
     def get(self, job_id: str) -> dict:
         with self._lock:

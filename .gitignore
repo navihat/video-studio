@@ -3,7 +3,9 @@ __pycache__/
 *.pyc
 backend/data/
 backend/output/
-.claude/
+.claude/*
+!.claude/skills/
 node_modules/
 frontend/dist/
 .playwright-mcp/
+remotion/out/

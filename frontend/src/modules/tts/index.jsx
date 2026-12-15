@@ -2,7 +2,8 @@ import { AudioOutlined } from "@ant-design/icons";
 
 export default {
   path: "tts",
-  label: "Tạo giọng đọc",
+  label: "Đọc nhanh một đoạn",
   icon: <AudioOutlined />,
+  group: "tools",
   page: () => import("./TtsPage.jsx"),
 };

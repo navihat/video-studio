@@ -24,3 +24,22 @@ NARRATIONS_DIR = DATA_DIR / "narrations"
 # Uploaded audio/video waiting for transcription; deleted when the job ends.
 UPLOADS_DIR = DATA_DIR / "uploads"
 MAX_TRANSCRIBE_BYTES = 500 * 1024 * 1024
+
+# One folder per video project: manifest.json, audio, images and the rendered video.
+PROJECTS_DIR = DATA_DIR / "projects"
+MAX_REQUEST_CHARS = 2000
+
+# SKILL.md files uploaded by users. Kept as data: nothing here is loaded as a Claude Code skill by itself.
+SKILLS_DIR = DATA_DIR / "skills"
+MAX_SKILL_BYTES = 200 * 1024
+MAX_SKILLS = 50
+
+# Image generation: prebuilt stable-diffusion.cpp binary, installed by run.sh.
+SD_DIR = DATA_DIR / "sd-cpp"
+MAX_PROMPT_CHARS = 1000
+MAX_SYSTEM_PROMPT_CHARS = 500
+MAX_SCENES = 50
+MAX_REF_IMAGES = 3
+MAX_REF_BYTES = 20 * 1024 * 1024
+MAX_REF_SIDE = 1024  # larger references only cost VRAM and time
+MAX_EDIT_SIDE = 1024  # larger images are upscaled ones: too big to repaint or enlarge again

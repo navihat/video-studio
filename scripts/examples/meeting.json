@@ -1,0 +1,92 @@
+{
+  "title": "Ai cũng gật đầu, vì sao vẫn đổ bể?",
+  "voice": "Thiện Minh",
+  "cast": [
+    {"id": "ban", "name": "Bạn", "shirt": "#facc15", "build": "round", "hair": "short", "hair_color": "#92400e"},
+    {"id": "nam", "name": "Nam", "shirt": "#93c5fd", "build": "slim", "hair": "spiky"},
+    {"id": "lan", "name": "Lan", "shirt": "#93c5fd", "build": "round", "hair": "bun", "glasses": true, "height": 0.95},
+    {"id": "minh", "name": "Minh", "shirt": "#93c5fd", "build": "broad", "hair": "none", "hat": "cap", "hat_color": "#2563eb", "height": 1.05},
+    {"id": "luatsu", "name": "Luật sư", "shirt": "#6b7280", "build": "broad", "hair": "short", "hair_color": "#6b7280", "tie": "#ef4444", "glasses": true, "prop": "folder"},
+    {"id": "thamtu", "name": "Thám tử", "shirt": "#a16207", "build": "slim", "hair": "none", "hat": "detective", "hat_color": "#92400e", "prop": "magnifier"}
+  ],
+  "scenes": [
+    {"text": "Cả team họp hai tiếng, chốt kế hoạch. Ai cũng gật đầu. Ba tuần sau, mọi thứ đổ bể. Vì một lỗi mà, hóa ra, có người đã thấy từ đầu.",
+     "actors": [
+       {"who": "nam", "x": 230, "size": 400, "seated": true, "keys": [{"at": 0.5, "pose": "nod"}]},
+       {"who": "lan", "x": 410, "size": 400, "seated": true, "keys": [{"at": 1.2, "pose": "nod"}]},
+       {"who": "minh", "x": 670, "size": 400, "seated": true, "flip": true, "keys": [{"at": 0.8, "pose": "nod"}]},
+       {"who": "ban", "x": 850, "size": 400, "seated": true, "flip": true, "keys": [{"at": 0, "pose": "nod"}, {"at": 5, "pose": "sad", "face": "flat"}]}],
+     "overlay": [
+       {"type": "board", "x": 540, "y": 480, "w": 640, "h": 330, "t": "KẾ HOẠCH", "ticks": 3, "at": 0},
+       {"type": "stamp", "t": "ĐỔ BỂ", "y": 620, "at": 4.5},
+       {"type": "table", "x": 540, "y": 1200, "w": 820, "at": 0}]},
+    {"text": "Người đó không nói. Vì khi cả phòng đều đồng ý, ai muốn làm kẻ phá đám?",
+     "actors": [
+       {"who": "nam", "x": 190, "size": 380, "keys": [{"at": 0, "pose": "laugh"}]},
+       {"who": "lan", "x": 400, "size": 380, "keys": [{"at": 0.3, "pose": "laugh"}]},
+       {"who": "minh", "x": 610, "size": 380, "keys": [{"at": 0.1, "pose": "laugh"}]},
+       {"who": "ban", "x": 850, "size": 380, "flip": true, "keys": [{"at": 0, "pose": "sad", "face": "sad"}], "say": [{"t": "Có lỗi rồi…", "at": 2.0}]}],
+     "overlay": [{"type": "text", "t": "Ổn rồi!", "x": 400, "y": 640, "w": 420, "size": 76, "color": "#16a34a", "at": 1.5}]},
+    {"label": "NIỀM TIN SAI", "text": "Chúng ta hay tin rằng kế hoạch càng kỹ, càng nhiều người đồng ý, thì càng chắc thắng.",
+     "overlay": [
+       {"type": "card", "light": true, "y": 500, "at": 0.3, "lines": [
+         {"t": "Kế hoạch kỹ", "size": 66, "style": {"textDecoration": "line-through", "textDecorationColor": "#ef4444", "textDecorationThickness": "12px"}},
+         {"t": "+", "size": 66, "color": "#f97316"},
+         {"t": "Ai cũng gật", "size": 66, "style": {"textDecoration": "line-through", "textDecorationColor": "#ef4444", "textDecorationThickness": "12px"}},
+         {"t": "= CHẮC THẮNG?", "size": 66, "color": "#f97316", "style": {"textDecoration": "line-through", "textDecorationColor": "#ef4444", "textDecorationThickness": "12px"}}]},
+       {"type": "text", "t": "SAI", "x": 540, "y": 1050, "w": 600, "size": 150, "color": "#ef4444", "at": 3.5}]},
+    {"label": "CƠ CHẾ", "text": "Thực ra, khi đã tin vào kế hoạch, bộ não làm việc như một luật sư bào chữa: nó chỉ đi tìm lý do để kế hoạch đúng.",
+     "actors": [{"who": "luatsu", "x": 540, "size": 520, "keys": [{"at": 0, "pose": "hug", "face": "flat"}], "say": [{"t": "Nó đúng mà!", "at": 1.5}]}]},
+    {"label": "NGHIÊN CỨU", "bg": "dark", "text": "Năm 1989, ba nhà nghiên cứu Mitchell, Russo và Pennington phát hiện một điều lạ. Khi người ta tưởng tượng một sự việc đã chắc chắn xảy ra, rồi hỏi vì sao, họ nghĩ ra nhiều lý do hơn khoảng ba mươi phần trăm, so với khi chỉ hỏi liệu nó có xảy ra không.",
+     "overlay": [{"type": "card", "y": 500, "at": 0.3, "lines": [
+       {"t": "1989", "size": 72, "color": "#f97316"},
+       {"t": "Mitchell, Russo & Pennington", "size": 54, "color": "white", "rule": true},
+       {"t": "Tưởng tượng sự việc ĐÃ chắc chắn xảy ra", "size": 46, "color": "#e5e7eb"},
+       {"t": "→ nghĩ ra nhiều lý do hơn", "size": 46, "color": "#e5e7eb"},
+       {"t": "~30%", "size": 110, "color": "#facc15"}]}]},
+    {"label": "PRE-MORTEM", "bg": "dark", "text": "Nhà tâm lý học Gary Klein biến phát hiện này thành một cách nghĩ: khám nghiệm dự án, trước khi nó chết.",
+     "overlay": [{"type": "card", "y": 520, "at": 0.3, "lines": [
+       {"t": "Gary Klein", "size": 70, "color": "white"},
+       {"t": "PRE-MORTEM", "size": 84, "color": "#f97316", "rule": true},
+       {"t": "Khám nghiệm dự án", "size": 52, "color": "#e5e7eb"},
+       {"t": "trước khi nó “chết”", "size": 60, "color": "#facc15"}]}]},
+    {"label": "CÁCH 1: NGHĨ NGƯỢC", "text": "Cách thứ nhất, nghĩ ngược. Trước khi bắt đầu, nói với cả team: giả sử sáu tháng nữa, dự án này thất bại thảm hại. Mỗi người viết ra: vì sao?",
+     "actors": [
+       {"who": "nam", "x": 220, "size": 340, "keys": [{"at": 0, "pose": "stand", "face": "smile"}, {"at": 3, "pose": "think", "face": "o"}]},
+       {"who": "ban", "x": 540, "size": 340, "keys": [{"at": 0, "pose": "stand", "face": "smile"}, {"at": 3.5, "pose": "think", "face": "o"}]},
+       {"who": "lan", "x": 860, "size": 340, "flip": true, "keys": [{"at": 0, "pose": "stand", "face": "smile"}, {"at": 3.2, "pose": "shrug", "face": "o"}]}],
+     "overlay": [{"type": "card", "light": true, "y": 480, "at": 0.5, "lines": [
+       {"t": "6 THÁNG SAU", "size": 72, "color": "#ef4444"},
+       {"t": "DỰ ÁN ĐÃ THẤT BẠI.", "size": 60},
+       {"t": "VÌ SAO?", "size": 104, "color": "#f97316"}]}]},
+    {"text": "Câu hỏi này chuyển bộ não từ luật sư bào chữa sang thám tử. Và người hay lo lắng giờ được phép nói, mà không bị coi là phá đám.",
+     "actors": [
+       {"who": "luatsu", "x": 240, "size": 440, "keys": [{"at": 0, "pose": "hug", "face": "flat"}]},
+       {"who": "thamtu", "x": 840, "size": 440, "flip": true, "keys": [{"at": 0, "pose": "stand", "face": "flat"}, {"at": 3, "pose": "talk", "face": "smile"}]}],
+     "overlay": [
+       {"type": "text", "t": "BÀO CHỮA", "x": 240, "y": 700, "w": 330, "size": 46, "color": "#1f2937", "bg": "white", "at": 0.4},
+       {"type": "arrow", "x1": 400, "y1": 1050, "x2": 640, "y2": 1050, "at": 2.0},
+       {"type": "text", "t": "THÁM TỬ", "x": 840, "y": 700, "w": 300, "size": 46, "color": "#1f2937", "bg": "white", "at": 3.0}]},
+    {"label": "CÁCH 2: ĐẢO MỤC TIÊU", "text": "Cách thứ hai, đảo ngược mục tiêu. Đừng hỏi làm sao để thành công. Hãy hỏi: làm sao để chắc chắn thất bại? Liệt kê ra, rồi soát lại xem mình đang mắc mấy điều.",
+     "actors": [{"who": "ban", "x": 540, "y": 1290, "size": 320, "keys": [{"at": 0, "pose": "think", "face": "flat"}, {"at": 6, "pose": "shrug", "face": "o"}]}],
+     "overlay": [{"type": "ticklist", "y": 470, "at": 0.3, "gap": 1.2, "title": "Cách để", "title2": "CHẮC CHẮN thất bại",
+       "items": ["Giao việc mơ hồ", "Không ai chịu trách nhiệm", "Không có phương án B", "Ngại nói điều xấu"]}]},
+    {"text": "Vì thấy cái sai luôn dễ hơn thấy cái đúng.",
+     "overlay": [{"type": "grid", "y": 540, "at": 0.2},
+       {"type": "text", "t": "Cái sai dễ thấy hơn", "x": 540, "y": 1130, "w": 800, "size": 70, "color": "#1f2937", "at": 1.0}]},
+    {"label": "CÁCH 3: NGHĨ MỞ", "text": "Cách thứ ba, nghĩ mở. Khi có người phản đối, đừng hỏi họ sai ở đâu. Hãy hỏi: nếu họ đúng, thì họ đúng ở điểm nào?",
+     "actors": [
+       {"who": "ban", "x": 290, "size": 400, "seated": true, "keys": [{"at": 0, "pose": "talk", "face": "smile"}], "say": [{"t": "Nếu họ ĐÚNG thì sao?", "at": 2.5}]},
+       {"who": "nam", "x": 800, "size": 400, "seated": true, "flip": true, "keys": [{"at": 0, "pose": "stand", "face": "flat"}, {"at": 4.5, "pose": "think", "face": "o"}]}],
+     "overlay": [{"type": "arrow", "x1": 450, "y1": 1080, "x2": 640, "y2": 1080, "at": 1.5}]},
+    {"text": "Lần tới khi cả phòng cùng gật đầu, hãy là người hỏi câu này: nếu kế hoạch thất bại, thì vì sao?",
+     "actors": [
+       {"who": "nam", "x": 220, "size": 400, "seated": true, "keys": [{"at": 0, "pose": "nod"}]},
+       {"who": "lan", "x": 410, "size": 400, "seated": true, "keys": [{"at": 0.5, "pose": "nod"}]},
+       {"who": "minh", "x": 850, "size": 400, "seated": true, "flip": true, "keys": [{"at": 0.2, "pose": "nod"}]},
+       {"who": "ban", "x": 640, "size": 400, "seated": true, "flip": true, "keys": [{"at": 0, "pose": "stand"}, {"at": 0.6, "pose": "wave"}], "say": [{"t": "Nếu kế hoạch thất bại, thì vì sao?", "at": 1.0}]}],
+     "overlay": [{"type": "table", "x": 540, "y": 1200, "w": 820, "at": 0}]},
+    {"bg": "end", "text": "Những cách nghĩ ngược và nghĩ mở như vậy nằm trong bộ Tư Duy Ngược và Tư Duy Mở. Link mua ở góc trái màn hình.",
+     "overlay": [{"type": "cta", "title": "Bộ sách Tư Duy Ngược và Tư Duy Mở", "at": 0.3}]}
+  ]
+}
